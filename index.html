@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NAI Metadata Checker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="파일 검사">
+        <div>
+          <p class="kicker">NovelAI Metadata</p>
+          <h1>메타데이터 체커</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="copyButton" type="button" title="메타데이터 있는 파일명 복사" aria-label="메타데이터 있는 파일명 복사" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h10v12H8z"/><path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>복사</span>
+          </button>
+          <button class="icon-button" id="downloadButton" type="button" title="TXT로 저장" aria-label="TXT로 저장" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span>저장</span>
+          </button>
+          <button class="icon-button quiet" id="clearButton" type="button" title="목록 비우기" aria-label="목록 비우기" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <label class="dropzone" id="dropzone">
+        <input id="fileInput" type="file" accept="image/png,image/webp,image/jpeg,image/gif,.png,.webp,.jpg,.jpeg,.gif" multiple />
+        <span class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4h14v-4"/></svg>
+        </span>
+        <span class="drop-title">이미지 파일을 여기에 넣기</span>
+        <span class="drop-subtitle">PNG, WebP, JPG 여러 장 가능</span>
+      </label>
+
+      <section class="stats-grid" aria-label="검사 현황">
+        <article class="stat">
+          <span class="stat-label">전체</span>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article class="stat found">
+          <span class="stat-label">있음</span>
+          <strong id="foundCount">0</strong>
+        </article>
+        <article class="stat missing">
+          <span class="stat-label">없음</span>
+          <strong id="missingCount">0</strong>
+        </article>
+        <article class="stat muted">
+          <span class="stat-label">검사 중</span>
+          <strong id="checkingCount">0</strong>
+        </article>
+      </section>
+
+      <section class="result-panel" aria-label="검사 결과">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="필터">
+            <button class="tab active" type="button" data-filter="all">전체</button>
+            <button class="tab" type="button" data-filter="found">있음</button>
+            <button class="tab" type="button" data-filter="missing">없음</button>
+            <button class="tab" type="button" data-filter="problem">기타</button>
+          </div>
+          <label class="searchbox">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.5-4.5"/><circle cx="11" cy="11" r="7"/></svg>
+            <input id="searchInput" type="search" placeholder="파일명 검색" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <div class="table" role="table" aria-label="파일별 메타데이터 검사 결과">
+          <div class="table-head" role="row">
+            <span role="columnheader">파일</span>
+            <span role="columnheader">결과</span>
+            <span role="columnheader">출처</span>
+            <span role="columnheader">크기</span>
+          </div>
+          <div id="resultRows" class="rows" role="rowgroup"></div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <span class="empty-mark" aria-hidden="true"></span>
+          <p>아직 검사한 파일이 없습니다.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
